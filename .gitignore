@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+
+# Environment files — real secrets never get committed. Templates (.env.example) are tracked.
+.env
+.env.local
+.env.*.local
+
+# Editor/OS cruft
+.DS_Store
+*.log
+.vscode/
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json

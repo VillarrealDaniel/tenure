@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenure — Your Work Coach</title>
+
+  <!-- Cormorant Garamond for the wordmark — editorial, trusted, aspirational.
+       Nunito Sans for body — warm, legible, approachable without being casual. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- App shell — the whole prototype lives in this container -->
+  <div class="app-shell">
+
+    <!-- ============================================================
+         HEADER
+         Wordmark + tagline. Communicates the product in 3 seconds.
+         ============================================================ -->
+    <header class="app-header">
+      <div class="wordmark">
+        <span class="wordmark-t">T</span>enure
+      </div>
+      <p class="tagline">Your coach for the moments when you don't know who to ask.</p>
+    </header>
+
+    <!-- ============================================================
+         MAIN COACHING AREA
+         Three states, swapped by JS:
+         (1) intake — category pip + text field
+         (2) thinking — animated transition
+         (3) response — structured coaching output
+         ============================================================ -->
+    <main class="coaching-area" id="coachingArea">
+
+      <!-- ---- STATE 1: INTAKE ---- -->
+      <div class="intake-panel" id="intakePanel">
+
+        <!-- Category pips — what kind of situation is this? -->
+        <div class="category-block">
+          <p class="category-label">What kind of situation is this?</p>
+          <div class="category-pips" id="categoryPips">
+            <button class="pip" data-category="strategy" aria-label="Strategy">
+              <span class="pip-icon">◈</span>
+              <span class="pip-label">Strategy</span>
+            </button>
+            <button class="pip" data-category="priorities" aria-label="Priorities">
+              <span class="pip-icon">◎</span>
+              <span class="pip-label">Priorities</span>
+            </button>
+            <button class="pip" data-category="relationships" aria-label="Relationships">
+              <span class="pip-icon">◇</span>
+              <span class="pip-label">Relationships</span>
+            </button>
+            <button class="pip" data-category="process" aria-label="Process">
+              <span class="pip-icon">▷</span>
+              <span class="pip-label">Process</span>
+            </button>
+            <button class="pip" data-category="reflection" aria-label="Reflection">
+              <span class="pip-icon">○</span>
+              <span class="pip-label">Reflection</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Growth panel — wins counter + capability tiles.
+             Lives below the pips in the left column, uses the
+             natural blank space. Visible on load, always in frame. -->
+        <div class="growth-inline" id="growthInline">
+          <div class="growth-inline-counter" id="growthInlineCounter">
+            <!-- Injected by JS -->
+          </div>
+          <div class="growth-inline-tiles" id="growthInlineTiles">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Situation text field — appears after pip selected -->
+        <div class="situation-block" id="situationBlock" style="display:none;">
+          <label class="situation-label" id="situationLabel" for="situationInput">
+            What's happening?
+          </label>
+          <textarea
+            class="situation-input"
+            id="situationInput"
+            placeholder="Describe what you're facing. The more specific you are, the more useful this will be."
+            rows="5"
+            maxlength="600"
+          ></textarea>
+          <div class="input-footer">
+            <span class="char-count"><span id="charCount">0</span> / 600</span>
+            <button class="coach-btn" id="coachBtn" onclick="requestCoaching()" disabled>
+              Ask Tenure <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ---- STATE 2: THINKING ---- -->
+      <div class="thinking-panel" id="thinkingPanel" style="display:none;">
+        <div class="thinking-dots" aria-label="Tenure is thinking">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="thinking-label">Reading the situation…</p>
+      </div>
+
+      <!-- ---- STATE 3: RESPONSE ---- -->
+      <div class="response-panel" id="responsePanel" style="display:none;">
+
+        <!-- Response header — category + a warm opener -->
+        <div class="response-header">
+          <span class="response-category" id="responseCategory"></span>
+          <p class="response-opener" id="responseOpener"></p>
+        </div>
+
+        <!-- Three structured blocks: Framing, Next Action, Question to Ask -->
+        <div class="response-blocks">
+
+          <div class="response-block" id="blockFraming">
+            <div class="block-label">
+              <span class="block-icon">◈</span> How to think about this
+            </div>
+            <p class="block-text" id="framingText"></p>
+          </div>
+
+          <div class="response-block" id="blockAction">
+            <div class="block-label">
+              <span class="block-icon">◎</span> Your next action
+            </div>
+            <p class="block-text" id="actionText"></p>
+          </div>
+
+          <div class="response-block" id="blockQuestion">
+            <div class="block-label">
+              <span class="block-icon">◇</span> One question to ask your manager
+            </div>
+            <blockquote class="block-quote" id="questionText"></blockquote>
+          </div>
+
+        </div>
+
+        <!-- Footer actions -->
+        <div class="response-footer">
+          <button class="restart-btn" onclick="resetCoach()">
+            ← Ask something else
+          </button>
+          <span class="response-note">Prototype demo · Sample responses only</span>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- ============================================================
+         RIGHT SIDEBAR — recent sessions only.
+         Growth panel moved to left column below pips.
+         ============================================================ -->
+    <aside class="sessions-panel">
+      <h2 class="sessions-title">Recent sessions</h2>
+      <div class="sessions-list" id="sessionsList">
+        <!-- Sessions injected by JS -->
+      </div>
+    </aside>
+
+  </div><!-- /.app-shell -->
+
+  <script src="script.js"></script>
+</body>
+</html>
